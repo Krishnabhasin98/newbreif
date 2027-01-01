@@ -10,7 +10,7 @@ Built by **Team FireFox** (`Krishna` & `Oshnik Rawat`) for **CODEBUILD 2.0**
 Powered by **Adaption AI** & **YugabyteDB** Architecture
 
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Official2TEAMFIREFOX%2FBreifReady-133526?style=for-the-badge&logo=github)](https://github.com/Official2TEAMFIREFOX/BreifReady)
-[![Live Vercel Demo](https://img.shields.io/badge/Vercel_Live-Deploy_Placeholder-0E2439?style=for-the-badge&logo=vercel)](#deploy-on-vercel-free-hobby-plan)
+[![Live Vercel Demo](https://img.shields.io/badge/Live_Demo-breif--nu.vercel.app-0E2439?style=for-the-badge&logo=vercel)](https://breif-nu.vercel.app/)
 [![Next.js 16.5](https://img.shields.io/badge/Next.js-16.5.1-000000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
 [![FastAPI + PyTorch](https://img.shields.io/badge/FastAPI_+_PyTorch-Quadra_V3-1F523B?style=for-the-badge&logo=pytorch)](https://pytorch.org/)
 
@@ -23,7 +23,7 @@ Powered by **Adaption AI** & **YugabyteDB** Architecture
 | Resource | Link |
 | --- | --- |
 | **GitHub Repository** | [`https://github.com/Official2TEAMFIREFOX/BreifReady`](https://github.com/Official2TEAMFIREFOX/BreifReady) |
-| **Live Web App (Vercel)** | `https://<your-vercel-app>.vercel.app` *(Vercel Deployment Placeholder — deploy in 1 click below)* |
+| **Live Web Demo (Vercel)** | [`https://breif-nu.vercel.app/`](https://breif-nu.vercel.app/) |
 | **Hackathon** | **CODEBUILD 2.0** |
 | **Team** | **Team FireFox** — **Krishna** (Team Lead, AI/ML, Deep Learning & Workflows) & **Oshnik Rawat** (Frontend Engineering, UX & Accessibility) |
 | **Sponsors** | **YugabyteDB** · **Adaption AI** · **Neural AI** |
@@ -126,10 +126,10 @@ BriefReady_Quadra_V3/
 
 ## Deploy on Vercel (Free Hobby Plan)
 
-1. Push this repository to GitHub (`Official2TEAMFIREFOX/BreifReady`).
-2. Open **[Vercel](https://vercel.com/new)** -> **Import Git Repository** -> select `BreifReady`.
+1. Push this repository to GitHub (`Official2TEAMFIREFOX/BreifReady` or `Krishnabhasin98/newbreif`).
+2. Open **[Vercel](https://vercel.com/new)** -> **Import Git Repository** -> select your repository.
 3. Keep the default **Next.js** preset (`vercel.json` is pre-configured) and leave **Environment Variables** blank for standalone serverless execution.
-4. Click **Deploy** — once live, replace the Vercel placeholder badge/URL above and in [`artifacts/BriefReady_CODEBUILD2_TeamFireFox.pptx`](artifacts/BriefReady_CODEBUILD2_TeamFireFox.pptx) with your `*.vercel.app` URL.
+4. Click **Deploy** — live demo deployed at **[`https://breif-nu.vercel.app/`](https://breif-nu.vercel.app/)**.
 
 Or deploy from the CLI:
 

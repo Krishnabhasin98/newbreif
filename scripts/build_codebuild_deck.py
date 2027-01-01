@@ -41,11 +41,11 @@ CHARTS.mkdir(parents=True, exist_ok=True)
 CROPS.mkdir(parents=True, exist_ok=True)
 
 GITHUB_URL = "https://github.com/Official2TEAMFIREFOX/BreifReady"
-VERCEL_PLACEHOLDER = "https://<your-vercel-app>.vercel.app  (Vercel Placeholder)"
-DS_COMPLETE_URI = (ROOT / "datasets" / "BriefReady-complete.csv").resolve().as_uri()
-DS_SIMPLIFIED_URI = (ROOT / "datasets" / "BriefReady-simplified.csv").resolve().as_uri()
-DS_FEEDBACK_URI = (ROOT / "datasets" / "feedback_submissions.csv").resolve().as_uri()
-DS_CORPUS_URI = (ROOT / "datasets" / "briefready_expanded_corpus.jsonl").resolve().as_uri()
+LIVE_URL = "https://breif-nu.vercel.app/"
+DS_COMPLETE_URI = f"{GITHUB_URL}/blob/main/datasets/BriefReady-complete.csv"
+DS_SIMPLIFIED_URI = f"{GITHUB_URL}/blob/main/datasets/BriefReady-simplified.csv"
+DS_FEEDBACK_URI = f"{GITHUB_URL}/blob/main/datasets/feedback_submissions.csv"
+DS_CORPUS_URI = f"{GITHUB_URL}/blob/main/datasets/briefready_expanded_corpus.jsonl"
 
 # Editorial warm-paper + pine-green + crimson palette
 BG_CREAM = RGBColor(0xF7, 0xF4, 0xEC)
@@ -601,8 +601,8 @@ def build_deck() -> Path:
         0.86,
         [
             ("GitHub Repository: ", "https://github.com/Official2TEAMFIREFOX/BreifReady", GITHUB_URL),
-            ("Live Vercel App: ", VERCEL_PLACEHOLDER, ""),
-            ("10k CSV Dataset: ", "BriefReady-complete.csv (10,000 Rows · Open File)", DS_COMPLETE_URI),
+            ("Live Vercel Demo: ", "https://breif-nu.vercel.app/", LIVE_URL),
+            ("10k CSV Dataset: ", "BriefReady-complete.csv (10,000 Rows · Click to Open)", DS_COMPLETE_URI),
         ],
         font_size=10.0,
         label_color=INK_MUTED,
@@ -934,10 +934,11 @@ def build_deck() -> Path:
         add_text_box(s6, sx + 0.14, 5.78, 3.72, 0.56, sdesc, font_size=8.5, color=INK_MUTED)
 
     add_round_card(s6, 0.42, 6.50, 12.48, 0.42, fill_color=CARD_WHITE, border_color=PINE_DARK, radius=0.08)
-    add_link_lines(s6, 0.54, 6.55, 4.4, 0.32, [("CLICKABLE REAL DATASETS:   ", "BriefReady-complete.csv (10k Rows)", DS_COMPLETE_URI)], font_size=9.0, label_color=PINE_DARK, link_color=INK)
-    add_link_lines(s6, 4.95, 6.55, 2.95, 0.32, [("·  ", "BriefReady-simplified.csv", DS_SIMPLIFIED_URI)], font_size=9.0, label_color=INK_MUTED, link_color=INK)
-    add_link_lines(s6, 7.55, 6.55, 2.95, 0.32, [("·  ", "110-Brief Corpus (.jsonl)", DS_CORPUS_URI)], font_size=9.0, label_color=INK_MUTED, link_color=INK)
-    add_link_lines(s6, 10.20, 6.55, 2.60, 0.32, [("·  ", "GitHub Repository", GITHUB_URL)], font_size=9.0, label_color=INK_MUTED, link_color=INK)
+    add_link_lines(s6, 0.54, 6.55, 4.15, 0.32, [("CLICKABLE DATASETS:  ", "BriefReady-complete.csv (10k)", DS_COMPLETE_URI)], font_size=8.8, label_color=PINE_DARK, link_color=INK)
+    add_link_lines(s6, 4.65, 6.55, 2.55, 0.32, [("· ", "BriefReady-simplified.csv", DS_SIMPLIFIED_URI)], font_size=8.8, label_color=INK_MUTED, link_color=INK)
+    add_link_lines(s6, 7.15, 6.55, 2.30, 0.32, [("· ", "110-Corpus (.jsonl)", DS_CORPUS_URI)], font_size=8.8, label_color=INK_MUTED, link_color=INK)
+    add_link_lines(s6, 9.40, 6.55, 1.75, 0.32, [("· ", "Live Demo", LIVE_URL)], font_size=8.8, label_color=INK_MUTED, link_color=INK)
+    add_link_lines(s6, 10.85, 6.55, 1.95, 0.32, [("· ", "GitHub Repo", GITHUB_URL)], font_size=8.8, label_color=INK_MUTED, link_color=INK)
 
     # =========================================================================
     # SLIDE 7: SECOND IMPROVEMENT & MVP - LIVE 1-5 STAR CSV COLLECTOR & ML LOOP
@@ -1113,7 +1114,7 @@ def build_deck() -> Path:
         1.65,
         [
             ("• GitHub Repository: ", "https://github.com/Official2TEAMFIREFOX/BreifReady  (Click to view)", GITHUB_URL),
-            ("• Live Vercel App: ", "https://<your-vercel-app>.vercel.app  (Vercel Placeholder)", ""),
+            ("• Live Vercel Demo: ", "https://breif-nu.vercel.app/  (Click to launch)", LIVE_URL),
             ("• Complete 10k CSV Dataset: ", "datasets/BriefReady-complete.csv  (10,000 Rows · Click)", DS_COMPLETE_URI),
             ("• Simplified 10k CSV Dataset: ", "datasets/BriefReady-simplified.csv  (10,000 Rows · Click)", DS_SIMPLIFIED_URI),
             ("• Live User Feedback CSV: ", "datasets/feedback_submissions.csv  (1–5★ Logs · Click)", DS_FEEDBACK_URI),
