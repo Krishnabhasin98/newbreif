@@ -1,0 +1,334 @@
+/* ---------- Aesthetic Circled (i) Interactive Guided Tour ---------- */
+
+@keyframes tourPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(244, 162, 97, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 162, 97, 0);
+  }
+}
+
+@keyframes tourBeaconBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes tourCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.infoPillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 53, 38, 0.28);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.infoPillBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  background: var(--paper-hover);
+}
+
+.infoPillBtn:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.infoPillBtnHero {
+  padding: 6px 13px !important;
+  min-height: 36px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(253, 240, 213, 0.72) !important;
+  background: rgba(19, 53, 38, 0.88) !important;
+  color: #fdf0d5 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 13px !important;
+}
+
+.infoPillBtnHero:hover {
+  background: #133526 !important;
+  text-decoration: none !important;
+}
+
+.infoCircleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #133526;
+  color: #fdf0d5;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.floatingTrigger {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px 9px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #f4a261;
+  background: #133526;
+  color: #fdf0d5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(10, 26, 20, 0.28);
+  animation: tourPulseRing 2.6s ease-out infinite;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.floatingTrigger:hover {
+  transform: translateY(-2px);
+  background: #1b4332;
+}
+
+.floatingTrigger:focus-visible {
+  outline: 2px solid #f4a261;
+  outline-offset: 3px;
+}
+
+.floatingCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f4a261;
+  color: #133526;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Backdrop click catcher */
+.overlayCatcher {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: transparent;
+}
+
+/* Luminous Spotlight Cutout Ring */
+.spotlightBox {
+  position: fixed;
+  z-index: 82;
+  border-radius: 10px;
+  border: 2.5px solid #f4a261;
+  box-shadow:
+    0 0 0 9999px rgba(11, 26, 20, 0.62),
+    0 0 24px rgba(244, 162, 97, 0.45);
+  pointer-events: none;
+  transition: top 0.28s ease, left 0.28s ease, width 0.28s ease, height 0.28s ease;
+}
+
+.markBadge {
+  position: absolute;
+  top: -15px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #c1121f;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 12px rgba(193, 18, 31, 0.4);
+  animation: tourBeaconBounce 1.4s ease-in-out infinite;
+}
+
+.markBadge[data-kind="start"] {
+  background: #133526;
+  border: 1.5px solid #f4a261;
+  color: #fdf0d5;
+}
+
+.popover {
+  position: fixed;
+  z-index: 90;
+  width: min(390px, calc(100vw - 24px));
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #133526;
+  border-top: 4px solid #c1121f;
+  background: #fffdf8;
+  color: #003049;
+  box-shadow: 0 18px 42px rgba(10, 26, 20, 0.34);
+  animation: tourCardEnter 0.22s ease both;
+}
+
+.popTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.popKicker {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #133526;
+  color: #fdf0d5;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.popClose {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.popClose:hover {
+  color: var(--ink);
+  background: var(--paper-hover);
+}
+
+.popTitle {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #133526;
+}
+
+.popDesc {
+  margin: 0 0 14px;
+  font-size: 13.2px;
+  line-height: 1.48;
+  color: #2c3e4c;
+}
+
+.popFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dotBtn {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: #d3ccbe;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dotBtn[data-active] {
+  width: 20px;
+  background: #c1121f;
+}
+
+.popActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nextBtn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1.5px solid #133526;
+  background: #133526;
+  color: #fdf0d5;
+  font-size: 12.8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(19, 53, 38, 0.24);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.nextBtn:hover {
+  background: #1b4332;
+  transform: translateY(-1px);
+}
+
+.backBtn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingTrigger,
+  .markBadge,
+  .popover {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .floatingTrigger {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px 8px 8px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,88 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+!.env.example
+
+# python backend (from the team share)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+datasets/feedback_log.jsonl
+datasets/web_discovery_cache.json
+datasets/recommender_web_cache.json
+*.zip
+
+# model weights (rebuild with python -m backend.train_models; keep trained production artifacts)
+*.pt
+*.pth
+!backend/artifacts/*.pt
+artifacts/crops/
+
+# Phase 7 private local corrections and model registry
+.learning/
+
+# Hackathon video, temporary renders, legacy pitch files & scratch scripts
+*.mp4
+artifacts/video_work/
+artifacts/video_work_v2/
+artifacts/video_work_v3/
+artifacts/video_check_frames/
+artifacts/crops_codebuild/
+artifacts/screenshots_codebuild/
+artifacts/ppt_slides_codebuild/
+artifacts/screenshots/
+artifacts/charts/chart_*.png
+artifacts/BriefReady_Quadra_V3_Pitch.*
+public/brand/codearceus-*
+public/brand/inkloom-*
+public/brand/wecoders-*
+scripts/build_v3_deck.py
+audit_quotes.py
+audit_results.txt
+fix_budget.py
+fix_rest.py
+scoreboard.py
+cases.json
+AUDIT.md
+AGENTS.md
+BriefReady-change-log.md
+BriefReady-phase7-guide.md
+BriefReady-phase8-guide.md
